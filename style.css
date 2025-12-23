@@ -1,0 +1,1013 @@
+/* --- VARIABLES & THEME --- */
+:root {
+    --bg-color-light: #fdfdff;
+    --surface-color-light: #ffffff;
+    --text-color-light: #0d0d0d;
+    --border-color-light: #e0e0e0;
+    
+    --bg-color-dark: #121212;
+    --surface-color-dark: #1e1e1e;
+    --text-color-dark: #f5f5f5;
+    --border-color-dark: #333333;
+
+    --primary-color: #3b82f6; /* Blue */
+    --secondary-color: #8b5cf6; /* Violet */
+    --accent-color: #10b981; /* Green */
+    --danger-color: #ef4444; /* Red */
+    --warning-color: #f59e0b; /* Amber */
+
+    --font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --border-radius: 0.75rem;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --transition-speed: 0.3s;
+}
+
+[data-theme="light"] {
+    --bg-color: var(--bg-color-light);
+    --surface-color: var(--surface-color-light);
+    --text-color: var(--text-color-light);
+    --border-color: var(--border-color-light);
+}
+
+[data-theme="dark"] {
+    --bg-color: var(--bg-color-dark);
+    --surface-color: var(--surface-color-dark);
+    --text-color: var(--text-color-dark);
+    --border-color: var(--border-color-dark);
+}
+
+/* --- BASE & RESET --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: 16px;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-family);
+    line-height: 1.6;
+    transition: background-color var(--transition-speed), color var(--transition-speed);
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+
+/* --- LAYOUT --- */
+.app-container {
+    display: flex;
+    min-height: 100vh;
+    max-width: 1400px; /* Constrain overall app width on large screens */
+    margin: 0 auto; /* Center the app container */
+}
+
+.sidebar {
+    width: 250px;
+    background-color: var(--surface-color);
+    border-right: 1px solid var(--border-color);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    transition: background-color var(--transition-speed), border-color var(--transition-speed);
+    flex-shrink: 0; /* Prevent sidebar from shrinking */
+}
+
+.main-content {
+    flex-grow: 1;
+    padding: 1.5rem 2.5rem;
+    width: 100%; /* Default to full width, adjusted by max-width for desktop */
+    max-width: calc(100% - 250px); /* Adjust for sidebar width on larger screens */
+}
+
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+/* --- SIDEBAR & NAVIGATION --- */
+.app-title {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: var(--primary-color);
+    margin-bottom: 2rem;
+}
+
+.main-nav ul {
+    list-style: none;
+}
+
+.main-nav .nav-link {
+    display: block;
+    padding: 0.75rem 1rem;
+    margin-bottom: 0.5rem;
+    text-decoration: none;
+    color: var(--text-color);
+    border-radius: calc(var(--border-radius) / 2);
+    font-weight: 500;
+    transition: background-color var(--transition-speed), color var(--transition-speed);
+}
+
+.main-nav .nav-link:hover {
+    background-color: var(--bg-color);
+}
+
+.main-nav .nav-link.active {
+    background-color: var(--primary-color);
+    color: white;
+    font-weight: 600;
+}
+
+.profile-summary {
+    margin-top: auto;
+}
+
+.xp-bar {
+    width: 100%;
+    height: 8px;
+    background-color: var(--border-color);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-top: 0.5rem;
+}
+
+#user-xp {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent-color), var(--primary-color));
+    border-radius: 4px;
+    transition: width var(--transition-speed) ease-in-out;
+}
+
+
+/* --- MAIN CONTENT SECTIONS --- */
+#section-title {
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.header-controls button {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--text-color);
+    padding: 0.5rem;
+    border-radius: 50%;
+    transition: background-color var(--transition-speed);
+}
+
+.header-controls button:hover {
+    background-color: var(--border-color);
+}
+
+.content-section {
+    display: none;
+}
+
+.content-section.active {
+    display: block;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- MODAL --- */
+.modal-container {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    background-color: rgba(0, 0, 0, 0.6); /* Dark overlay */
+    backdrop-filter: blur(5px); /* Blurred background */
+    transition: opacity var(--transition-speed) ease-in-out;
+}
+
+.modal-container.modal-hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.modal-content {
+    position: relative;
+    background-color: var(--surface-color);
+    border-radius: var(--border-radius);
+    padding: 2rem;
+    width: 90%;
+    max-width: 500px;
+    max-height: 90vh; /* Limit modal height */
+    overflow-y: auto; /* Enable scrolling for long content */
+    z-index: 1001;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    transform: translateY(20px); /* Initial state for animation */
+    opacity: 0; /* Initial state for animation */
+    transition: transform var(--transition-speed) ease-out, opacity var(--transition-speed) ease-out;
+}
+
+.modal-container:not(.modal-hidden) .modal-content {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 1rem;
+}
+
+.modal-header h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.modal-close-btn {
+    background: none;
+    border: none;
+    font-size: 2rem;
+    cursor: pointer;
+    color: var(--text-color);
+    transition: color 0.2s;
+}
+
+.modal-close-btn:hover {
+    color: var(--danger-color);
+}
+
+.modal-content form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.modal-content label {
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+    color: var(--text-color);
+}
+
+.modal-content input[type="text"],
+.modal-content input[type="time"],
+.modal-content input[type="number"],
+.modal-content textarea {
+    padding: 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: calc(var(--border-radius) / 2);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-size: 1rem;
+    width: 100%;
+}
+
+.modal-content button[type="submit"] {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: calc(var(--border-radius) / 2);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 1rem;
+    transition: background-color 0.2s;
+}
+
+.modal-content button[type="submit"]:hover {
+    background-color: var(--secondary-color);
+}
+
+.modal-content .modal-secondary-btn {
+    background-color: var(--secondary-color); /* Differentiate from primary submit */
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: calc(var(--border-radius) / 2);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 1rem;
+    transition: background-color 0.2s;
+    width: 100%; /* Match submit button width */
+}
+
+.modal-content .modal-secondary-btn:hover {
+    background-color: var(--primary-color); /* Hover effect */
+}
+
+.modal-body {
+    padding: 1rem 0;
+    text-align: center;
+}
+
+.modal-body p {
+    margin-bottom: 1.5rem;
+    font-size: 1.1rem;
+    line-height: 1.5;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.modal-actions .danger-button,
+.modal-actions .modal-secondary-btn {
+    width: auto; /* Override 100% width from general button styles */
+    flex-grow: 1; /* Allow buttons to grow to fill space */
+    margin-top: 0; /* Remove top margin */
+}
+
+/* --- DANGER BUTTON (for Factory Reset) --- */
+.danger-button {
+    background-color: var(--danger-color);
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 1rem;
+    transition: background-color 0.2s;
+    width: 100%;
+}
+
+.danger-button:hover {
+    background-color: #dc2626; /* A slightly darker red on hover */
+}
+
+.modal-body {
+    padding: 1rem 0;
+    text-align: center;
+}
+
+.modal-body p {
+    margin-bottom: 1.5rem;
+    font-size: 1.1rem;
+    line-height: 1.5;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.modal-actions .danger-button,
+.modal-actions .modal-secondary-btn {
+    width: auto; /* Override 100% width from general button styles */
+    flex-grow: 1; /* Allow buttons to grow to fill space */
+    margin-top: 0; /* Remove top margin */
+}
+
+/* --- NOTIFICATIONS --- */
+.notification-container {
+    position: fixed;
+    bottom: 1rem;
+    right: 1rem;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.notification {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 0.75rem 1.25rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    animation: slideIn 0.3s ease-out, fadeOut 0.5s ease-in 2.5s forwards;
+}
+
+@keyframes slideIn {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes fadeOut {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+/* --- PLANNER --- */
+.planner-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.planner-header h3 {
+    font-size: 1.25rem;
+}
+
+.planner-header button {
+    background: none;
+    border: 1px solid var(--border-color);
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    cursor: pointer;
+    transition: background-color var(--transition-speed);
+}
+
+.planner-header button:hover {
+    background-color: var(--border-color);
+}
+
+.planner-grid {
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    gap: 1rem;
+    overflow-y: auto;
+    max-height: calc(100vh - 250px); /* Adjust as needed */
+}
+
+.time-labels {
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
+    font-size: 0.8rem;
+    color: var(--secondary-color);
+    text-align: right;
+    padding-top: 1.5rem; /* Align with the start of the first slot */
+}
+
+.time-slots {
+    display: flex;
+    flex-direction: column;
+}
+
+.time-slot {
+    min-height: 80px; /* Represents 1 hour */
+    border-top: 1px solid var(--border-color);
+    padding: 0.5rem;
+    position: relative;
+}
+
+.task-card {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 0.5rem;
+    border-radius: calc(var(--border-radius) / 2);
+    margin-bottom: 0.25rem;
+    cursor: pointer;
+    transition: background-color var(--transition-speed);
+}
+
+.task-card h4 {
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.task-card p {
+    font-size: 0.8rem;
+    opacity: 0.8;
+}
+
+/* --- HABIT TRACKER --- */
+.habit-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.habit-card {
+    background-color: var(--surface-color);
+    border-radius: var(--border-radius);
+    padding: 1.5rem;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: transform 0.2s;
+}
+
+.habit-card:hover {
+    transform: translateY(-5px);
+}
+
+.habit-info {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.habit-icon {
+    font-size: 2rem;
+}
+
+.habit-details h4 {
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.habit-streak {
+    font-size: 0.9rem;
+    color: var(--secondary-color);
+}
+
+.habit-streak .count {
+    font-weight: 700;
+    color: var(--warning-color);
+}
+
+.habit-complete-btn {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 2px solid var(--border-color);
+    background-color: transparent;
+    cursor: pointer;
+    font-size: 1.5rem;
+    color: var(--border-color);
+    transition: all var(--transition-speed);
+}
+
+.habit-complete-btn:hover {
+    transform: scale(1.1);
+}
+
+.habit-card.completed .habit-complete-btn {
+    background-color: var(--accent-color);
+    border-color: var(--accent-color);
+    color: white;
+}
+
+/* --- GOAL TRACKER --- */
+.goal-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+.goal-card {
+    background-color: var(--surface-color);
+    border-radius: var(--border-radius);
+    padding: 1.5rem;
+    box-shadow: var(--shadow);
+}
+
+.goal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.goal-header h4 {
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.goal-progress {
+    width: 100%;
+    margin-bottom: 1rem;
+}
+
+.progress-bar-container {
+    width: 100%;
+    height: 12px;
+    background-color: var(--border-color);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent-color), var(--primary-color));
+    border-radius: 6px;
+    transition: width var(--transition-speed) ease-in-out;
+}
+
+.milestone-list {
+    list-style: none;
+    padding-left: 0;
+}
+
+.milestone-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem 0;
+    font-size: 0.95rem;
+}
+
+.milestone-item input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+
+.milestone-item label.completed {
+    text-decoration: line-through;
+    color: var(--secondary-color);
+}
+
+/* --- TIMERS (DETOX & POMODORO) --- */
+.timer-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    padding: 2rem;
+    background-color: var(--surface-color);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+}
+
+.timer-display {
+    font-size: 6rem;
+    font-weight: 700;
+    font-family: 'Roboto Mono', monospace;
+}
+
+.timer-controls {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.timer-controls input[type="number"] {
+    width: 80px;
+    padding: 0.5rem;
+    border: 1px solid var(--border-color);
+    border-radius: calc(var(--border-radius) / 2);
+    text-align: center;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+
+.timer-controls button {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: calc(var(--border-radius) / 2);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color var(--transition-speed);
+}
+
+#detox-start-btn, #pomodoro-start-btn {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+#detox-pause-btn, #pomodoro-pause-btn {
+    background-color: var(--warning-color);
+    color: white;
+}
+
+#detox-reset-btn, #pomodoro-reset-btn {
+    background-color: var(--danger-color);
+    color: white;
+}
+
+.pomodoro-modes {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.pomodoro-modes .mode-btn {
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--border-color);
+    background-color: var(--surface-color);
+    color: var(--text-color);
+    border-radius: calc(var(--border-radius) / 2);
+    cursor: pointer;
+}
+
+.pomodoro-modes .mode-btn.active {
+    background-color: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+.session-count {
+    font-size: 1rem;
+    color: var(--secondary-color);
+    font-weight: 500;
+}
+
+/* --- JOURNAL --- */
+.journal-container {
+    background-color: var(--surface-color);
+    border-radius: var(--border-radius);
+    padding: 2rem;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+}
+
+.journal-header {
+    margin-bottom: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.journal-header h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+#journal-entry {
+    width: 100%;
+    min-height: 300px;
+    border: 1px solid var(--border-color);
+    border-radius: calc(var(--border-radius) / 2);
+    padding: 1rem;
+    font-family: 'Lora', serif;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    resize: vertical;
+}
+
+#save-journal-btn {
+    align-self: flex-end;
+    margin-top: 1rem;
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: calc(var(--border-radius) / 2);
+    background-color: var(--primary-color);
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color var(--transition-speed);
+}
+
+/* --- DASHBOARD --- */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.dashboard-card {
+    background-color: var(--surface-color);
+    border-radius: var(--border-radius);
+    padding: 1.5rem;
+    box-shadow: var(--shadow);
+}
+
+.dashboard-card h3 {
+    margin-bottom: 1rem;
+    font-size: 1.25rem;
+}
+
+/* --- BADGE GALLERY --- */
+.badge-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 1.5rem;
+    text-align: center;
+}
+
+.badge-card {
+    background-color: var(--surface-color);
+    border-radius: var(--border-radius);
+    padding: 1rem;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 150px;
+}
+
+.badge-icon {
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+}
+
+.badge-card.locked {
+    opacity: 0.5;
+    filter: grayscale(100%);
+}
+
+.badge-card.locked .badge-icon {
+    color: var(--secondary-color);
+}
+
+.badge-title {
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+.badge-description {
+    font-size: 0.8rem;
+    color: var(--secondary-color);
+}
+
+/* --- NOTIFICATIONS --- */
+.notification-container {
+    position: fixed;
+    bottom: 1rem;
+    right: 1rem;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.notification {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 0.75rem 1.25rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    animation: slideIn 0.3s ease-out, fadeOut 0.5s ease-in 2.5s forwards;
+}
+
+@keyframes slideIn {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes fadeOut {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+/* --- RESPONSIVE DESIGN --- */
+@media (max-width: 768px) {
+    .app-container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+        flex-direction: row;
+        align-items: center;
+        padding: 1rem;
+        height: auto;
+        position: fixed; /* Fix sidebar to top on mobile */
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+    }
+
+    .app-title {
+        margin-bottom: 0;
+        margin-right: auto;
+        font-size: 1.5rem;
+    }
+    
+    .main-nav {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: var(--surface-color);
+        border-top: 1px solid var(--border-color);
+        z-index: 100;
+        padding: 0.5rem 0; /* Adjust padding for mobile nav */
+    }
+
+    .main-nav ul {
+        display: flex;
+        justify-content: space-around;
+        padding: 0; /* Reset padding from general rule */
+    }
+    
+    .main-nav .nav-link {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        font-size: 0.7rem;
+        padding: 0.5rem;
+        margin-bottom: 0;
+    }
+
+    .profile-summary {
+        display: none; /* Hide profile summary on mobile nav for simplicity */
+    }
+
+    .main-content {
+        padding: 1rem;
+        padding-top: 60px; /* Space for fixed sidebar */
+        padding-bottom: 60px; /* Space for fixed navigation */
+        max-width: 100%; /* Ensure main content takes full width on mobile */
+        min-height: calc(100vh - 120px); /* Adjust min-height for fixed header/footer */
+    }
+
+    #section-title {
+        font-size: 1.5rem;
+    }
+
+    .planner-grid {
+        grid-template-columns: 40px 1fr; /* Make space for time labels on mobile */
+        gap: 0.5rem; /* Reduce gap on small screens */
+    }
+
+    .time-labels {
+        display: flex; /* Re-enable time labels on small screens */
+        flex-direction: column;
+        gap: 2.5rem; /* Adjusted gap for mobile */
+        font-size: 0.7rem; /* Smaller font size for mobile */
+        color: var(--secondary-color);
+        text-align: right;
+        padding-top: 0.5rem;
+    }
+
+    .time-slot {
+        min-height: 40px; /* Further smaller height for time slots on mobile */
+        padding: 0.1rem;
+    }
+
+    .task-card {
+        height: auto !important; /* Allow tasks to size naturally */
+        padding: 0.4rem;
+    }
+
+    .task-card h4 {
+        font-size: 0.8rem;
+    }
+
+    .task-card p {
+        font-size: 0.7rem;
+    }
+
+    .habit-list, .dashboard-grid, .badge-gallery {
+        grid-template-columns: 1fr;
+        gap: 1rem; /* Adjust gap for smaller screens */
+    }
+
+    .habit-card, .goal-card, .dashboard-card {
+        padding: 1rem;
+    }
+
+    .timer-display {
+        font-size: 4rem;
+    }
+
+    .timer-controls {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .timer-controls button {
+        width: 100%;
+        padding: 0.6rem 1rem;
+        font-size: 0.9rem;
+    }
+    
+    .modal-content {
+        width: 95%;
+        margin: 0.5rem;
+        padding: 1.5rem;
+    }
+    
+    .main-footer {
+        padding-bottom: 70px; /* Ensure footer is above the fixed nav */
+    }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+    .sidebar {
+        width: 200px;
+        padding: 1rem;
+    }
+
+    .main-content {
+        padding: 1.5rem;
+        max-width: calc(100% - 200px); /* Adjust for smaller sidebar */
+    }
+
+    #section-title {
+        font-size: 1.8rem;
+    }
+
+    .habit-list, .dashboard-grid {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    }
+}
